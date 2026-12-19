@@ -55,7 +55,7 @@ export const meta = {
   key: "byaiden_suno",
   name: "Suno Tasks",
   icon: "text:S",
-  version: "1.0.4",
+  version: "1.0.5",
   author: { name: "byaiden", url: "https://github.com/byaiden/newapi-suno-plugin" },
   description: { en: "Vendor-neutral tasks for a compatible Suno API", zh: "兼容 Suno API 的 vendor-neutral 任务插件" },
   baseUrl: "",
@@ -107,22 +107,23 @@ export function decodeRequest(request) {
   return { model, input: copy(input) };
 }
 
-export function buildSubmitRequest(request, ctx) {
-  const model = request.model;
-  requireValid(model, request.input);
+export function buildSubmitRequest(ctx) {
+  const model = ctx?.upstreamModel || ctx?.model;
+  const input = ctx?.requestBody?.input ?? ctx?.requestBody ?? {};
+  requireValid(model, input);
   const path = `/suno/v2/${operation(model)}`;
-  return { method: "POST", path, headers: { "Content-Type": "application/json" }, body: copy(request.input) };
+  return { method: "POST", path, headers: { "Content-Type": "application/json" }, body: copy(input) };
 }
 
-export function parseSubmitResponse(response) {
-  const body = taskData(response);
+export function parseSubmitResponse(ctx, response) {
+  const body = taskData(response?.body ?? response);
   const id = body?.task_id || body?.id;
   if (!id) throw new Error("Task submission returned no task id");
   return { upstreamTaskId: String(id), state: { taskId: String(id) } };
 }
 
-export function parseTaskResult(response, ctx) {
-  const data = taskData(response) || {};
+export function parseTaskResult(ctx, response) {
+  const data = taskData(response?.body ?? response) || {};
   const status = String(data.status || data.state || "").toUpperCase();
   const done = ["SUCCESS", "SUCCEEDED", "COMPLETED", "FAILURE", "FAILED", "ERROR"].includes(status);
   const result = scrub(data, ctx?.artifacts || {});
