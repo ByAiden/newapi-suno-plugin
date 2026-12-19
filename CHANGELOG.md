@@ -1,13 +1,15 @@
 ---
+changelogVersion: 1
 plugin: byaiden_suno
-version: 1.0.0
+version: 1.0.1
+locale: en
+translations:
+  zh-CN: CHANGELOG.zh-CN.md
 ---
-
 # Changelog
 
-## [1.0.0]
+## [1.0.1]
 
-### Added
+### Fixed
 
-- Initial vendor-neutral task plugin for the public Suno-compatible operation catalog.
-- Native task submit, polling, result sanitization, artifact enumeration, reference-task-ready request handling, and call-based usage hooks.
+- Corrected the marketplace changelog metadata and retained the Suno task, polling, artifact, and usage behavior.

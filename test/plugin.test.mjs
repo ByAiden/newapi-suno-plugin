@@ -4,7 +4,7 @@ import * as plugin from '../plugin.js';
 
 test('meta exposes the complete public Suno catalog', () => {
   assert.equal(plugin.meta.key, 'byaiden_suno');
-  assert.equal(plugin.meta.version, '1.0.0');
+  assert.equal(plugin.meta.version, '1.0.1');
   assert.equal(plugin.meta.models.length, 38);
   assert.ok(plugin.meta.models.includes('suno/music'));
   assert.ok(plugin.meta.models.includes('suno/video'));
