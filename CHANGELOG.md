@@ -1,15 +1,15 @@
 ---
 changelogVersion: 1
 plugin: byaiden_suno
-version: 1.0.3
+version: 1.0.4
 locale: en
 translations:
   zh-CN: CHANGELOG.zh-CN.md
 ---
 # Changelog
 
-## [1.0.3]
+## [1.0.4]
 
 ### Fixed
 
-- Fixed the native route decoder to return the host submit intent shape instead of a raw model/input object.
+- Fixed native JSON decoding to read `model` and `input` from `body.value`.

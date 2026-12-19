@@ -55,7 +55,7 @@ export const meta = {
   key: "byaiden_suno",
   name: "Suno Tasks",
   icon: "text:S",
-  version: "1.0.3",
+  version: "1.0.4",
   author: { name: "byaiden", url: "https://github.com/byaiden/newapi-suno-plugin" },
   description: { en: "Vendor-neutral tasks for a compatible Suno API", zh: "兼容 Suno API 的 vendor-neutral 任务插件" },
   baseUrl: "",
@@ -178,7 +178,11 @@ export function parseBatchResult(response, ctx) {
 }
 
 export const native = {
-  task: (c) => ({ kind: "submit", action: "task", model: c.model, requestBody: c.body || c.input || {}, originTaskIds: [] }),
+  task: (c) => {
+    const body = c?.body?.value ?? c?.body ?? c?.input ?? {};
+    const input = body?.input ?? body;
+    return { kind: "submit", action: "task", model: body?.model, requestBody: input, originTaskIds: [] };
+  },
   show: (c, task) => scrub(taskData(task))
 };
 
