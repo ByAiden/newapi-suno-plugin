@@ -65,11 +65,14 @@ export const meta = {
   fetchMode: "batch",
   routes: [
     { method: "POST", path: "/suno/task", type: "submit", decode: "task", render: "show" },
-    { method: "GET", path: "/suno/task/:id", type: "query", taskIdParam: "id", render: "show" }
+    { method: "GET", path: "/suno/v2/fetch/:id", type: "query", taskIdParam: "id", render: "show" }
   ],
   usageProfiles: [{
     models: ["suno/reverse", "suno/edit-lyrics", "suno/speech", "suno/fade-out", "suno/fade-in", "suno/remove-section", "suno/crop", "suno/voice-phrase", "suno/gen-bpm", "suno/video-extend", "suno/video", "suno/create-model", "suno/download", "suno/upload-extend", "suno/upload-cover", "suno/add-stem", "suno/adjust-speed", "suno/inspo", "suno/create-voice", "suno/sounds", "suno/sample", "suno/mashup", "suno/upsample-tags", "suno/persona", "suno/remaster", "suno/gen-midi", "suno/replace-section", "suno/upload", "suno/add-instrumental", "suno/add-vocals", "suno/cover", "suno/stems-all", "suno/stems", "suno/concat", "suno/extend", "suno/lyrics", "suno/music", "suno/aligned-lyrics"],
-    schema: { calls: { type: "number", unit: "count", description: { en: "Task calls", zh: "任务调用次数" } } }
+    schema: {
+      calls: { type: "number", unit: "count", description: { en: "Task calls", zh: "任务调用次数" } },
+      seconds: { type: "number", unit: "second", description: { en: "Media seconds", zh: "媒体秒数" } }
+    }
   }]
 };
 
@@ -129,16 +132,19 @@ export function parseTaskResult(response, ctx) {
 
 export function extractUsage(request, ctx) {
   if (ctx?.usagePurpose === "billing_ratios") return null;
-  const p = profile(request?.model || ctx?.model);
-  if (!p || p.price === 0) return { calls: 0 };
-  return { calls: 1 };
+  const model = request?.model || ctx?.model;
+  const p = profile(model);
+  if (!p || p.price === 0) return { calls: 0, seconds: 0 };
+  const input = request?.input || {};
+  if (p.time) return { calls: 1, seconds: Number(input.duration) > 0 ? Number(input.duration) : 5 };
+  return { calls: 1, seconds: 0 };
 }
 export function extractUsageOnComplete(result, ctx) {
   const data = taskData(result) || {};
+  const seconds = Number(data.duration);
   const count = Array.isArray(data.musics) ? data.musics.length : undefined;
-  return count === 0 ? { calls: 0 } : { calls: 1 };
+  return { calls: count === 0 ? 0 : 1, seconds: Number.isFinite(seconds) && seconds > 0 ? seconds : 0 };
 }
-
 export function listArtifacts(result) {
   const data = taskData(result) || {};
   const tracks = Array.isArray(data.musics) ? data.musics : [];
@@ -155,7 +161,20 @@ export function listArtifacts(result) {
 export function buildContentRequest(task, artifact, ctx) {
   const id = task?.upstreamTaskId || task?.id || ctx?.upstreamTaskId;
   if (!id) throw new Error("Missing task id");
-  return { url: `/suno/task/${encodeURIComponent(id)}`, method: "GET", headers: {} };
+  return { url: `/suno/v2/fetch/${encodeURIComponent(id)}`, method: "GET", headers: {} };
+}
+
+export function buildBatchQueryRequest(ctx, tasks) {
+  const list = Array.isArray(tasks) ? tasks : [];
+  return list.map((task) => ({
+    method: "GET",
+    path: `/suno/task/${encodeURIComponent(task?.taskId || task?.upstreamTaskId || task?.id || "")}`,
+    headers: {},
+  }));
+}
+
+export function parseBatchResult(response, ctx) {
+  return parseTaskResult(response, ctx);
 }
 
 export const native = {

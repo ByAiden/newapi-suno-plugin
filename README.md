@@ -24,7 +24,7 @@ Set the gateway billing expression from the current model detail record. The plu
 
 ## Privacy and errors
 
-Successful responses are recursively sanitized. Provider task IDs, provider URLs, CDN URLs, callback fields, and account metadata are excluded. A gateway route can expose only gateway artifact paths.
+Successful responses are recursively sanitized. Provider task IDs, provider URLs, media URLs, callback fields, and account metadata are excluded. A gateway route can expose only gateway artifact paths.
 
 The plugin cannot rewrite an error generated before the host invokes the plugin. Public deployments should use a generic outer Nginx `errors.conf` if they need a uniform response for host-level 4xx and 5xx errors. External Nginx or an upstream proxy can still disclose its own error page, status text, request ID, or server headers. This limitation is documented so operators can test the complete path.
 

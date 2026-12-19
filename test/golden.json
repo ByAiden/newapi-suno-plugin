@@ -1,5 +1,22 @@
-[
-  {"name":"music submit","hook":"decodeRequest","input":{"model":"suno/music","input":{"custom":false,"instrumental":false}},"expected":{"model":"suno/music"}},
-  {"name":"lyrics submit","hook":"buildSubmitRequest","input":{"model":"suno/lyrics","input":{"prompt":"verse"}},"expected":{"path":"/suno/v2/lyrics"}},
-  {"name":"bad model","hook":"decodeRequest","input":{"model":"suno/music","input":{"custom":false,"unknown":1}},"expectedError":"Unsupported field"}
-]
+{
+  "cases": [
+    {
+      "name": "music decode",
+      "hook": "decodeRequest",
+      "args": [{"model":"suno/music","input":{"custom":false,"instrumental":false}}],
+      "expected": {"model":"suno/music","input":{"custom":false,"instrumental":false}}
+    },
+    {
+      "name": "lyrics submit",
+      "hook": "buildSubmitRequest",
+      "args": [{"model":"suno/lyrics","input":{"prompt":"verse"}}, {}],
+      "expected": {"method":"POST","path":"/suno/v2/lyrics","headers":{"Content-Type":"application/json"},"body":{"prompt":"verse"}}
+    },
+    {
+      "name": "bad model input",
+      "hook": "decodeRequest",
+      "args": [{"model":"suno/music","input":{"custom":false,"instrumental":false,"unknown":1}}],
+      "expectedError":"Unsupported field"
+    }
+  ]
+}

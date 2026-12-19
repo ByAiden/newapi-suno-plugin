@@ -33,11 +33,11 @@ test('rejects unknown fields and missing required values', () => {
 });
 
 test('sanitizes task ids and URLs from client results', () => {
-  const result = plugin.parseTaskResult({ data: { task_id: 'upstream-private', status: 'SUCCESS', musics: [{ music_id: 'track-private', audio_url: 'https://cdn.example.test/a.mp3', title: 'x' }] } }, { artifacts: {} });
+  const result = plugin.parseTaskResult({ data: { task_id: 'upstream-private', status: 'SUCCESS', musics: [{ music_id: 'track-private', audio_url: 'https://media.example.test/a.mp3', title: 'x' }] } }, { artifacts: {} });
   assert.equal(result.status, 'completed');
   assert.equal(result.result.task_id, undefined);
   assert.equal(result.result.musics[0].audio_url, undefined);
-  assert.deepEqual(plugin.listArtifacts({ data: { musics: [{ audio_url: 'https://cdn.example.test/a.mp3' }] } }), [{ key: 'audio_1', type: 'audio', mediaType: 'audio/mpeg' }]);
+  assert.deepEqual(plugin.listArtifacts({ data: { musics: [{ audio_url: 'https://media.example.test/a.mp3' }] } }), [{ key: 'audio_1', type: 'audio', mediaType: 'audio/mpeg' }]);
 });
 
 test('handles failed and pending task states', () => {
