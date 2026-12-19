@@ -4,7 +4,7 @@ import * as plugin from '../plugin.js';
 
 test('meta exposes the complete public Suno catalog', () => {
   assert.equal(plugin.meta.key, 'byaiden_suno');
-  assert.equal(plugin.meta.version, '1.0.6');
+  assert.equal(plugin.meta.version, '1.0.7');
   assert.equal(plugin.meta.models.length, 38);
   assert.ok(plugin.meta.models.includes('suno/music'));
   assert.ok(plugin.meta.models.includes('suno/video'));
@@ -17,6 +17,7 @@ test('decodes and builds a music task without mutation', () => {
   const built = plugin.buildSubmitRequest({ model: request.model, requestBody: request.input, baseUrl: 'https://ephone.example/' });
   assert.deepEqual(input, original);
   assert.equal(built.url, 'https://ephone.example/suno/v2/music');
+  assert.deepEqual(plugin.extractUsage({ model: 'suno/music', input: { custom: true, instrumental: false, max_mode: true } }, {}), { calls: 1, seconds: 0, max_mode: true });
   assert.equal(built.path, '/suno/v2/music');
   assert.deepEqual(built.body, input);
 });

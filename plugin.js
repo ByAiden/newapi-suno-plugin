@@ -55,7 +55,7 @@ export const meta = {
   key: "byaiden_suno",
   name: "Suno Tasks",
   icon: "text:S",
-  version: "1.0.6",
+  version: "1.0.7",
   author: { name: "byaiden", url: "https://github.com/byaiden/newapi-suno-plugin" },
   description: { en: "Vendor-neutral tasks for a compatible Suno API", zh: "兼容 Suno API 的 vendor-neutral 任务插件" },
   baseUrl: "",
@@ -71,7 +71,8 @@ export const meta = {
     models: ["suno/reverse", "suno/edit-lyrics", "suno/speech", "suno/fade-out", "suno/fade-in", "suno/remove-section", "suno/crop", "suno/voice-phrase", "suno/gen-bpm", "suno/video-extend", "suno/video", "suno/create-model", "suno/download", "suno/upload-extend", "suno/upload-cover", "suno/add-stem", "suno/adjust-speed", "suno/inspo", "suno/create-voice", "suno/sounds", "suno/sample", "suno/mashup", "suno/upsample-tags", "suno/persona", "suno/remaster", "suno/gen-midi", "suno/replace-section", "suno/upload", "suno/add-instrumental", "suno/add-vocals", "suno/cover", "suno/stems-all", "suno/stems", "suno/concat", "suno/extend", "suno/lyrics", "suno/music", "suno/aligned-lyrics"],
     schema: {
       calls: { type: "number", unit: "count", description: { en: "Task calls", zh: "任务调用次数" } },
-      seconds: { type: "number", unit: "second", description: { en: "Media seconds", zh: "媒体秒数" } }
+      seconds: { type: "number", unit: "second", description: { en: "Media seconds", zh: "媒体秒数" } },
+      max_mode: { type: "boolean", description: { en: "Maximum quality mode", zh: "最高质量模式" } }
     }
   }]
 };
@@ -139,8 +140,8 @@ export function extractUsage(request, ctx) {
   const p = profile(model);
   if (!p || p.price === 0) return { calls: 0, seconds: 0 };
   const input = request?.input || {};
-  if (p.time) return { calls: 1, seconds: Number(input.duration) > 0 ? Number(input.duration) : 5 };
-  return { calls: 1, seconds: 0 };
+  if (p.time) return { calls: 1, seconds: Number(input.duration) > 0 ? Number(input.duration) : 5, max_mode: !!input.max_mode };
+  return { calls: 1, seconds: 0, max_mode: !!input.max_mode };
 }
 export function extractUsageOnComplete(result, ctx) {
   const data = taskData(result) || {};

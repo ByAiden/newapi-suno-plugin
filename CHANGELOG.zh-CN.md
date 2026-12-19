@@ -1,13 +1,13 @@
 ---
 changelogVersion: 1
 plugin: byaiden_suno
-version: 1.0.6
+version: 1.0.7
 locale: zh-CN
 ---
 # Changelog
 
-## [1.0.6]
+## [1.0.7]
 
 ### Fixed
 
-- 为提交请求描述补充宿主要求的绝对 `url`，确保 Suno 上游请求能够被正确发送。
+- 增加 `max_mode` 用量字段，使 Suno 标准档和 Max mode 可以分别计费。
