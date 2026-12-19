@@ -1,15 +1,15 @@
 ---
 changelogVersion: 1
 plugin: byaiden_suno
-version: 1.0.5
+version: 1.0.6
 locale: en
 translations:
   zh-CN: CHANGELOG.zh-CN.md
 ---
 # Changelog
 
-## [1.0.5]
+## [1.0.6]
 
 ### Fixed
 
-- Fixed `buildSubmitRequest`, `parseSubmitResponse`, and `parseTaskResult` to use the New API task-plugin hook context signatures.
+- Added the required absolute `url` to the submit request descriptor so the host can dispatch the Suno upstream request.

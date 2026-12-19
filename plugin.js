@@ -55,7 +55,7 @@ export const meta = {
   key: "byaiden_suno",
   name: "Suno Tasks",
   icon: "text:S",
-  version: "1.0.5",
+  version: "1.0.6",
   author: { name: "byaiden", url: "https://github.com/byaiden/newapi-suno-plugin" },
   description: { en: "Vendor-neutral tasks for a compatible Suno API", zh: "兼容 Suno API 的 vendor-neutral 任务插件" },
   baseUrl: "",
@@ -112,7 +112,9 @@ export function buildSubmitRequest(ctx) {
   const input = ctx?.requestBody?.input ?? ctx?.requestBody ?? {};
   requireValid(model, input);
   const path = `/suno/v2/${operation(model)}`;
-  return { method: "POST", path, headers: { "Content-Type": "application/json" }, body: copy(input) };
+  const base = String(ctx?.baseUrl || "").replace(/\/+$/, "");
+  const url = base + path;
+  return { url, path, method: "POST", headers: { "Content-Type": "application/json" }, body: copy(input) };
 }
 
 export function parseSubmitResponse(ctx, response) {

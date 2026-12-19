@@ -1,13 +1,13 @@
 ---
 changelogVersion: 1
 plugin: byaiden_suno
-version: 1.0.5
+version: 1.0.6
 locale: zh-CN
 ---
 # Changelog
 
-## [1.0.5]
+## [1.0.6]
 
 ### Fixed
 
-- 修复 `buildSubmitRequest`、`parseSubmitResponse` 和 `parseTaskResult`，改用 New API 任务插件要求的宿主钩子上下文签名。
+- 为提交请求描述补充宿主要求的绝对 `url`，确保 Suno 上游请求能够被正确发送。
