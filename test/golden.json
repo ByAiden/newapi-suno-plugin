@@ -1,0 +1,5 @@
+[
+  {"name":"music submit","hook":"decodeRequest","input":{"model":"suno/music","input":{"custom":false,"instrumental":false}},"expected":{"model":"suno/music"}},
+  {"name":"lyrics submit","hook":"buildSubmitRequest","input":{"model":"suno/lyrics","input":{"prompt":"verse"}},"expected":{"path":"/suno/v2/lyrics"}},
+  {"name":"bad model","hook":"decodeRequest","input":{"model":"suno/music","input":{"custom":false,"unknown":1}},"expectedError":"Unsupported field"}
+]
