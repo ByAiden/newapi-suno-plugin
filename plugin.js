@@ -55,7 +55,7 @@ export const meta = {
   key: "byaiden_suno",
   name: "Suno Tasks",
   icon: "text:S",
-  version: "1.0.1",
+  version: "1.0.2",
   author: { name: "byaiden", url: "https://github.com/byaiden/newapi-suno-plugin" },
   description: { en: "Vendor-neutral tasks for a compatible Suno API", zh: "兼容 Suno API 的 vendor-neutral 任务插件" },
   baseUrl: "",
@@ -64,8 +64,8 @@ export const meta = {
   upstreams: ["vendor", "new_api"],
   fetchMode: "batch",
   routes: [
-    { method: "POST", path: "/suno/task", type: "submit", decode: "task", render: "show" },
-    { method: "GET", path: "/suno/v2/fetch/:id", type: "query", taskIdParam: "id", render: "show" }
+    { method: "POST", path: "/suno-tasks/task", type: "submit", decode: "task", render: "show" },
+    { method: "GET", path: "/suno-tasks/task/:id", type: "query", taskIdParam: "id", render: "show" }
   ],
   usageProfiles: [{
     models: ["suno/reverse", "suno/edit-lyrics", "suno/speech", "suno/fade-out", "suno/fade-in", "suno/remove-section", "suno/crop", "suno/voice-phrase", "suno/gen-bpm", "suno/video-extend", "suno/video", "suno/create-model", "suno/download", "suno/upload-extend", "suno/upload-cover", "suno/add-stem", "suno/adjust-speed", "suno/inspo", "suno/create-voice", "suno/sounds", "suno/sample", "suno/mashup", "suno/upsample-tags", "suno/persona", "suno/remaster", "suno/gen-midi", "suno/replace-section", "suno/upload", "suno/add-instrumental", "suno/add-vocals", "suno/cover", "suno/stems-all", "suno/stems", "suno/concat", "suno/extend", "suno/lyrics", "suno/music", "suno/aligned-lyrics"],
@@ -168,7 +168,7 @@ export function buildBatchQueryRequest(ctx, tasks) {
   const list = Array.isArray(tasks) ? tasks : [];
   return list.map((task) => ({
     method: "GET",
-    path: `/suno/task/${encodeURIComponent(task?.taskId || task?.upstreamTaskId || task?.id || "")}`,
+    path: `/suno-tasks/task/${encodeURIComponent(task?.taskId || task?.upstreamTaskId || task?.id || "")}`,
     headers: {},
   }));
 }

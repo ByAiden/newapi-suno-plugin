@@ -12,7 +12,7 @@ Supported families include music, video, lyrics, cover, extend, stems, upload, d
 
 ## Client flow
 
-Submit a task with the New API task protocol and the model ID in `model`. Put operation fields in `input`. The gateway polls the task and exposes sanitized task results. Downloadable artifacts are served through gateway artifact routes. Provider URLs and provider task identifiers are removed from client-visible results.
+- The native submit route is `/suno-tasks/task` and the query route is `/suno-tasks/task/{id}`. The generic task entry remains `/v1/tasks/byaiden_suno`.
 
 The plugin accepts only fields documented by each model schema. It rejects callbacks and unknown fields. Reference operations should use the gateway's task-reference mechanism so the gateway can resolve the prior task on the configured channel.
 
